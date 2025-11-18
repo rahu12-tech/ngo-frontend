@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Long filename files
+*.download
+*.enc
+collectfund4_files/

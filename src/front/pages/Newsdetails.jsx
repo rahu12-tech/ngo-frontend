@@ -26,11 +26,11 @@ const Newsdetails = () => {
                 whileInView={{ opacity: 1, scale: 1, x: 0 }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
                 viewport={{ once: true, amount: 0.3 }}
-                className="section-9 py-40 px-10 w-full" style={{ backgroundImage: `url(${common})`, backgroundPosition: `center` }}>
-                <h3 className='text-4xl text-white font-bold'>News Details</h3>
+                className="section-9 py-16 sm:py-20 md:py-40 px-4 sm:px-6 md:px-10 w-full" style={{ backgroundImage: `url(${common})`, backgroundPosition: `center` }}>
+                <h3 className='text-2xl sm:text-3xl md:text-4xl text-white font-bold'>News Details</h3>
                 <p className='flex items-center'>
                     <span className='text-white'>Home</span>
-                    <span><IoIosArrowRoundForward size={30} className='text-white' /></span>
+                    <span><IoIosArrowRoundForward size="30" className='text-white' /></span>
                     <span className='text-gray-400'>News Details</span>
                 </p>
             </motion.div>
@@ -230,9 +230,9 @@ const Newsdetails = () => {
                                 </div>
                             </div>
                             <div className="w-[100%] mt-5">
-                                <p className='py-2 flex items-center'><MdCategory className='bg-red-300 rounded-full p-2 text-white me-3' size={35} /><span className='text-gray-500 font-bold'>Category:</span> Education</p>
-                                <p className='py-2 flex items-center'><FaLocationArrow className='bg-red-300 rounded-full p-2 text-white me-3' size={35} /><span className='text-gray-500 font-bold'>Location:</span> Niger, Nigeria</p>
-                                <p className='py-2 flex items-center'><MdOutlineDateRange className='bg-red-300 rounded-full p-2 text-white me-3' size={35} /><span className='text-gray-500 font-bold'> Date:</span> 20 Dec, 2021</p>
+                                <p className='py-2 flex items-center'><MdCategory className='bg-red-300 rounded-full p-2 text-white me-3' size="35" /><span className='text-gray-500 font-bold'>Category:</span> Education</p>
+                                <p className='py-2 flex items-center'><FaLocationArrow className='bg-red-300 rounded-full p-2 text-white me-3' size="35" /><span className='text-gray-500 font-bold'>Location:</span> Niger, Nigeria</p>
+                                <p className='py-2 flex items-center'><MdOutlineDateRange className='bg-red-300 rounded-full p-2 text-white me-3' size="35" /><span className='text-gray-500 font-bold'> Date:</span> 20 Dec, 2021</p>
                             </div>
                         </motion.div>
                         <motion.div
@@ -298,10 +298,10 @@ const Newsdetails = () => {
                             className="rounded-xl mt-5 shadow-[0_0px_15px_3px_rgba(0,0,0,0.4)] p-5 justify-between">
                             <h3 className='font-bold text-2xl mb-5 border-b border-gray-400 pb-4'>Share causes</h3>
                             <div className='flex justify-around'>
-                                <RiFacebookFill className='bg-red-200 text-white rounded p-2 hover:-translate-y-2 duration-500 cursor-pointer' size={35} />
-                                <BsInstagram className='bg-red-200 text-white rounded p-2 hover:-translate-y-2 duration-500 cursor-pointer' size={35} />
-                                <FaLinkedinIn className='bg-red-200 text-white rounded p-2 hover:-translate-y-2 duration-500 cursor-pointer' size={35} />
-                                <FaXTwitter className='bg-red-200 text-white rounded p-2 hover:-translate-y-2 duration-500 cursor-pointer' size={35} />
+                                <RiFacebookFill className='bg-red-200 text-white rounded p-2 hover:-translate-y-2 duration-500 cursor-pointer' size="35" />
+                                <BsInstagram className='bg-red-200 text-white rounded p-2 hover:-translate-y-2 duration-500 cursor-pointer' size="35" />
+                                <FaLinkedinIn className='bg-red-200 text-white rounded p-2 hover:-translate-y-2 duration-500 cursor-pointer' size="35" />
+                                <FaXTwitter className='bg-red-200 text-white rounded p-2 hover:-translate-y-2 duration-500 cursor-pointer' size="35" />
                             </div>
                         </motion.div>
                     </div>
@@ -340,3 +340,4 @@ const Newsdetails = () => {
 }
 
 export default Newsdetails
+

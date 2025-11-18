@@ -13,6 +13,12 @@ import Causesoptiontow from './front/pages/Causesoptiontow'
 import Eventsdetails from './front/pages/Eventsdetails'
 import Newsdetails from './front/pages/Newsdetails'
 import Contact from './front/pages/Contact'
+import Profile from './front/pages/Profile'
+import Donations from './front/pages/Donations'
+import CampaignDetails from './front/pages/CampaignDetails'
+import LearnMore from './front/pages/LearnMore'
+import AdminPanel from './front/pages/AdminPanel'
+import CategoryDetails from './front/pages/CategoryDetails'
 
 const App = () => {
 
@@ -34,6 +40,12 @@ const App = () => {
             <Route path='/front/Eventsdetails' element={<Eventsdetails />}></Route>
             <Route path='/front/newsdetails' element={<Newsdetails />}></Route>
             <Route path='/front/contact' element={<Contact />}></Route>
+            <Route path='/front/profile' element={<Profile />}></Route>
+            <Route path='/front/donations' element={<Donations />}></Route>
+            <Route path='/front/campaign/:id' element={<CampaignDetails />}></Route>
+            <Route path='/front/learn-more' element={<LearnMore />}></Route>
+            <Route path='/front/admin' element={<AdminPanel />}></Route>
+            <Route path='/front/category/:id' element={<CategoryDetails />}></Route>
           </Route>
         </Routes>
       
@@ -42,3 +54,4 @@ const App = () => {
 }
 
 export default App
+

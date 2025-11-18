@@ -20,12 +20,12 @@ const Eventsdetails = () => {
                 whileInView={{ opacity: 1, scale: 1, x: 0 }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
                 viewport={{ once: true, amount: 0.3 }}
-                className="section-9 py-40 px-10 w-full" style={{ backgroundImage: `url(${common})`, backgroundPosition: `center` }}>
-                <h3 className='text-4xl text-white font-bold'>Event details</h3>
+                className="section-9 py-16 sm:py-20 md:py-40 px-4 sm:px-6 md:px-10 w-full" style={{ backgroundImage: `url(${common})`, backgroundPosition: `center` }}>
+                <h3 className='text-2xl sm:text-3xl md:text-4xl text-white font-bold'>Event Details</h3>
                 <p className='flex items-center'>
-                    <span className='text-white'>Event</span>
-                    <span><IoIosArrowRoundForward size={30} className='text-white' /></span>
-                    <span className='text-gray-400'>Event details</span>
+                    <span className='text-white'>Home</span>
+                    <span><IoIosArrowRoundForward size="30" className='text-white' /></span>
+                    <span className='text-gray-400'>Event Details</span>
                 </p>
             </motion.div>
             <div className=" overflow-hidden section-5 px-10 bg-white">
@@ -145,10 +145,10 @@ const Eventsdetails = () => {
                             className="rounded-xl mt-5 shadow-[0_0px_15px_3px_rgba(0,0,0,0.4)] p-5 justify-between">
                             <h3 className='text-3xl mb-5 border-b border-gray-400 pb-4'>Share causes</h3>
                             <div className='flex justify-around'>
-                                <RiFacebookFill className='bg-red-600 text-white rounded p-2 hover:-translate-y-2 duration-500 cursor-pointer' size={35} />
-                                <BsInstagram className='bg-red-600 text-white rounded p-2 hover:-translate-y-2 duration-500 cursor-pointer' size={35} />
-                                <FaLinkedinIn className='bg-red-600 text-white rounded p-2 hover:-translate-y-2 duration-500 cursor-pointer' size={35} />
-                                <FaXTwitter className='bg-red-600 text-white rounded p-2 hover:-translate-y-2 duration-500 cursor-pointer' size={35} />
+                                <RiFacebookFill className='bg-red-600 text-white rounded p-2 hover:-translate-y-2 duration-500 cursor-pointer' size="35" />
+                                <BsInstagram className='bg-red-600 text-white rounded p-2 hover:-translate-y-2 duration-500 cursor-pointer' size="35" />
+                                <FaLinkedinIn className='bg-red-600 text-white rounded p-2 hover:-translate-y-2 duration-500 cursor-pointer' size="35" />
+                                <FaXTwitter className='bg-red-600 text-white rounded p-2 hover:-translate-y-2 duration-500 cursor-pointer' size="35" />
                             </div>
                         </motion.div>
                     </div>
@@ -187,3 +187,4 @@ const Eventsdetails = () => {
 }
 
 export default Eventsdetails
+

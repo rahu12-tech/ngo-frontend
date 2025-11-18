@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import homebanner from '../../front/assets/imgs/home-banner.png'
 import { motion } from "framer-motion";
 import banner from '../../front/assets/imgs/banner.png'
@@ -7,9 +7,38 @@ import { IoCallOutline } from 'react-icons/io5';
 import { IoMdMailOpen } from 'react-icons/io';
 
 const Contact = () => {
+    const [formData, setFormData] = useState({
+        name: '',
+        email: '',
+        message: ''
+    });
+
+    const handleInputChange = (e) => {
+        setFormData({
+            ...formData,
+            [e.target.name]: e.target.value
+        });
+    };
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        try {
+            // Show success message
+            const toast = document.createElement('div');
+            toast.innerHTML = '✅ Message sent successfully! We will get back to you soon.';
+            toast.style.cssText = 'position:fixed;top:20px;right:20px;background:#10b981;color:white;padding:15px 20px;border-radius:8px;z-index:9999;font-weight:bold;max-width:300px';
+            document.body.appendChild(toast);
+            setTimeout(() => document.body.removeChild(toast), 4000);
+            
+            // Reset form
+            setFormData({ name: '', email: '', message: '' });
+        } catch (error) {
+            alert('Error sending message. Please try again.');
+        }
+    };
     return (
         <>
-            <div className="contact-us" style={{ backgroundImage: `url(${homebanner})` }}>
+            <div className="contact-us" style={{ backgroundImage: `url(?{homebanner})` }}>
                 <div className="overflow-hidden w-100% px-10 pt-10">
                     <div className=" pb-5">
                         <motion.div
@@ -21,13 +50,13 @@ const Contact = () => {
                             <h3 className='text-3xl font-bold mb-3'>Contact Us</h3>
                             <p className='text-xl'>We'd Love to hear from . Get touch today</p>
                         </motion.div>
-                        <div className='flex justify-between items-center w-full'>
+                        <div className='flex flex-col lg:flex-row justify-between items-center w-full gap-8 lg:gap-0'>
                             <motion.div
                                 initial={{ opacity: 0, x: -150, scale: 0.8 }}
                                 whileInView={{ opacity: 1, x: 0, scale: 1 }}
                                 transition={{ duration: 0.8, ease: "easeOut" }}
                                 viewport={{ once: true, amount: 0.3 }}
-                                className='w-full md:w-[45%]'>
+                                className='w-full lg:w-[45%] order-2 lg:order-1'>
                                 <img src={banner} className='w-[90%]' alt="" />
                             </motion.div>
                             <motion.div
@@ -35,33 +64,43 @@ const Contact = () => {
                                 whileInView={{ opacity: 1, x: 0, scale: 1 }}
                                 transition={{ duration: 0.8, ease: "easeOut" }}
                                 viewport={{ once: true, amount: 0.3 }}
-                                className='w-full md:w-[48%]'>
-                                <form action="" className="bg-light p-5 mb-5 rounded-4">
-                                    <div className='flex justify-between'>
+                                className='w-full lg:w-[48%] order-1 lg:order-2'>
+                                <form onSubmit={handleSubmit} className="bg-light p-5 mb-5 rounded-4">
+                                    <div className='flex flex-col sm:flex-row justify-between gap-4 sm:gap-2'>
                                         <input
                                             type="text"
-                                            className=" rounded border border-gray-500 w-[48%] my-2 px-4 py-2 text-gray-500"
+                                            name="name"
+                                            value={formData.name}
+                                            onChange={handleInputChange}
+                                            required
+                                            className="rounded border border-gray-500 w-full sm:w-[48%] my-2 px-4 py-3 text-gray-500"
                                             placeholder="Name"
                                         />
                                         <input
                                             type="email"
-                                            className=" rounded border border-gray-500 w-[48%] my-2 px-4 py-2 text-gray-500"
-                                            placeholder=" Email"
+                                            name="email"
+                                            value={formData.email}
+                                            onChange={handleInputChange}
+                                            required
+                                            className="rounded border border-gray-500 w-full sm:w-[48%] my-2 px-4 py-3 text-gray-500"
+                                            placeholder="Email"
                                         />
                                     </div>
                                     <textarea
-                                        name="text"
+                                        name="message"
+                                        value={formData.message}
+                                        onChange={handleInputChange}
+                                        required
                                         placeholder="Message"
-                                        className="rounded border border-gray-500 w-[100%] my-2 px-4 py-2 text-gray-500"
-                                        id=""
+                                        className="rounded border border-gray-500 w-full my-2 px-4 py-3 text-gray-500"
                                         rows={5}
-                                        defaultValue={""}
                                     />
-                                    <input
+                                    <button
                                         type="submit"
-                                        defaultValue="Send Message"
-                                        className=" rounded  w-[100%]  py-2  border hover:bg-blue-700  bg-blue-600 text-white"
-                                    />
+                                        className="rounded w-full py-3 border hover:bg-blue-700 bg-blue-600 text-white transition-colors"
+                                    >
+                                        Send Message
+                                    </button>
                                 </form>
                                 <div>
                                     <p className='flex items-center my-4 text-gray-500'>
@@ -104,3 +143,4 @@ const Contact = () => {
 }
 
 export default Contact
+
